@@ -88,7 +88,7 @@ flowchart TD
     D --> G[Gemini API]
 
     D -->|Ask Your Journal| H[Authoritative Firestore Retrieval]
-    H --> I[/users/verifiedUid/interactions]
+    H --> I["/users/{verifiedUid}/interactions"]  
     I --> J[Bounded Relevance Ranking]
     J --> K[Top Candidate Excerpts]
     K --> G
