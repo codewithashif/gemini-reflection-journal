@@ -10,6 +10,42 @@
 
 ---
 
+## 📸 Product Preview
+
+### Authenticated Reflection Workspace
+
+A production-deployed reflection workspace with Firebase Authentication, owner-isolated Cloud Firestore persistence, multiple Gemini reflection modes, Ask Your Journal, and AI Digest.
+
+<p align="center">
+  <img src="docs/screenshots/dashboard-desktop.png" alt="Gemini Reflection Journal authenticated desktop workspace" width="100%">
+</p>
+
+### ✨ Standout Experience — Ask Your Journal
+
+Ask natural-language questions across private saved reflections. The backend verifies the Firebase identity, retrieves only the authenticated user's records, ranks bounded candidates, and returns a grounded Gemini answer with source citations.
+
+<p align="center">
+  <img src="docs/screenshots/ask-journal-grounded.png" alt="Ask Your Journal grounded memory answer with source citations" width="900">
+</p>
+
+### Guided Memory Recall
+
+Three starter questions help users discover the feature without automatically triggering a Gemini request.
+
+<p align="center">
+  <img src="docs/screenshots/ask-journal-starter.png" alt="Ask Your Journal starter questions" width="900">
+</p>
+
+### 📱 Responsive Experience
+
+The reflection workflow adapts to narrow and mobile layouts while keeping the core modes, journal editor, and actions usable.
+
+<p align="center">
+  <img src="docs/screenshots/mobile-responsive.png" alt="Gemini Reflection Journal mobile responsive interface" width="360">
+</p>
+
+---
+
 ## Why I Built This
 
 Most AI journaling tools help users respond to what they are writing right now.
