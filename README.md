@@ -108,6 +108,27 @@ This is intentionally described as **grounded private journal recall**, not vect
 
 ---
 
+## 🏆 How This Project Addresses the Evaluation Criteria
+
+The challenge evaluates submissions on **Authenticity, Usability, Stability, and Security**. Gemini Reflection Journal was designed around each of these areas rather than treating them as afterthoughts.
+
+| Evaluation Area | Evidence in This Project |
+| --- | --- |
+| **Authenticity** | Extends the starter journal into a distinct reflection workspace with multiple reflection modes, AI Digest, history/search, multi-turn follow-up, and the custom **Ask Your Journal** grounded memory-recall experience. |
+| **Usability** | Google Sign-In, clear reflection modes, guided starter questions, searchable history, clickable source citations, visible copy feedback, empty-state guidance, and responsive desktop/mobile layouts. |
+| **Stability** | Server-side error handling, bounded request payloads, a `/api/health` endpoint, model fallback handling for transient Gemini failures, safe API response parsing, and tested core user flows. |
+| **Security** | Firebase ID tokens are verified server-side, client-supplied user IDs are not trusted, Firestore records are scoped to the verified user, owner-bound Firestore rules prevent cross-user access, Gemini calls stay behind the backend, and journal excerpts are treated as untrusted context before grounded synthesis. |
+
+### Evaluation-Focused Design Decisions
+
+- **Beyond the starter baseline:** Ask Your Journal recalls information from the signed-in user's own saved reflections and returns source-linked results.
+- **Identity-bound retrieval:** the backend derives the journal path from the verified Firebase identity instead of trusting browser-supplied ownership information.
+- **Grounded memory recall:** only bounded, relevant journal excerpts are supplied to Gemini for synthesis.
+- **No automatic Gemini calls from starter prompts:** suggested questions only populate the input, helping reduce accidental requests and unnecessary quota usage.
+- **Production validation:** authentication, persistence, user isolation, reflection generation, history, grounded recall, responsive behavior, and Cloud Run deployment were manually tested.
+
+---
+
 # Architecture
 
 ```mermaid
